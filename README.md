@@ -10,11 +10,11 @@ it handy for integration testing (e.g. the `go-docker-testsuite`).
 The CI builds an image for every released version of the **Squid**,
 **Tentacle** and **Umbrella** release trains:
 
-| Train    | Versions                                                               |
-| -------- | ---------------------------------------------------------------------- |
-| Squid    | 19.2.0, 19.2.1, 19.2.2, 19.2.3, 19.2.4, 19.2.5, 19.2.6, 19.2.7          |
-| Tentacle | 20.2.0, 20.2.1, 20.2.2, 20.2.3, 20.2.4, 20.2.5                         |
-| Umbrella | 21.2.0                                                                 |
+| Train    | Versions                                                       |
+| -------- | -------------------------------------------------------------- |
+| Squid    | 19.2.0, 19.2.1, 19.2.2, 19.2.3, 19.2.4, 19.2.5, 19.2.6, 19.2.7 |
+| Tentacle | 20.2.0, 20.2.1, 20.2.2, 20.2.3, 20.2.4, 20.2.5                 |
+| Umbrella | 21.2.0                                                         |
 
 Images are tagged as `v<version>` and published to
 [`ghcr.io/teran/ceph-container/ceph`](https://ghcr.io/teran/ceph-container/ceph).
@@ -25,13 +25,16 @@ Pick a Ceph version and build:
 
 ```sh
 # Squid
-docker build -t ghcr.io/teran/ceph-container/ceph:v19.2.6 --build-arg CEPH_VERSION=19.2.6 .
+docker build -t ghcr.io/teran/ceph-container/ceph:v19.2.6 \
+  --build-arg CEPH_VERSION=19.2.6 .
 
 # Tentacle
-docker build -t ghcr.io/teran/ceph-container/ceph:v20.2.4 --build-arg CEPH_VERSION=20.2.4 .
+docker build -t ghcr.io/teran/ceph-container/ceph:v20.2.4 \
+  --build-arg CEPH_VERSION=20.2.4 .
 
 # Umbrella
-docker build -t ghcr.io/teran/ceph-container/ceph:v21.2.0 --build-arg CEPH_VERSION=21.2.0 .
+docker build -t ghcr.io/teran/ceph-container/ceph:v21.2.0 \
+  --build-arg CEPH_VERSION=21.2.0 .
 ```
 
 To build from a different base image source (the default is

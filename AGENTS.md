@@ -28,7 +28,8 @@ CI builds every released **Squid** (19.2.0..19.2.7), **Tentacle**
 ## Build & run (local)
 
 ```sh
-docker build -t ghcr.io/teran/ceph-container/ceph:v19.2.6 --build-arg CEPH_VERSION=19.2.6 .
+docker build -t ghcr.io/teran/ceph-container/ceph:v19.2.6 \
+  --build-arg CEPH_VERSION=19.2.6 .
 docker run --rm -p 8080:8080 -p 3300:3300 \
   -e MON_IP=127.0.0.1 -e CEPH_PUBLIC_NETWORK=0.0.0.0/0 \
   -e CEPH_DEMO_UID=demo -e CEPH_DEMO_ACCESS_KEY=access \

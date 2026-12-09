@@ -200,7 +200,7 @@ bootstrap_osd() {
 start_osd() {
   ceph-osd "${DAEMON_OPTS[@]}" -i "$OSD_ID"
   for _ in $(seq 1 120); do
-    if ceph "${CLI_OPTS[@]}" osd stat 2>/dev/null | grep -q '1 up'; then return; fi
+    if grep -q '1 up' < <(ceph "${CLI_OPTS[@]}" osd stat 2>/dev/null); then return; fi
     sleep 1
   done
   log "ERROR: osd.${OSD_ID} did not come up"
