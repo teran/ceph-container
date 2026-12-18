@@ -59,7 +59,7 @@ user <uid>` after mon + mgr + osd + rgw are up and the RGW health check passed.
 The `Dockerfile` is parameterized by two `ARG`s:
 
 * `CEPH_VERSION` (default `19.2.6`) — the semantic Ceph release, e.g. `19.2.6`
-  (squid), `20.2.4` (tentacle) or `21.2.0` (umbrella). The
+  (squid), `20.2.4` (tentacle) or `21.2.1` (umbrella). The
   `quay.io/ceph/ceph` tag is `v<version>`.
 * `CEPH_SOURCE_IMAGE` (default `quay.io/ceph/ceph`) — base image source,
   overridable so CI can pin a mirror.
@@ -77,17 +77,17 @@ Umbrella release trains:
 | -------- | -------------------------------------------------------------- |
 | Squid    | 19.2.0, 19.2.1, 19.2.2, 19.2.3, 19.2.4, 19.2.5, 19.2.6, 19.2.7 |
 | Tentacle | 20.2.0, 20.2.1, 20.2.2, 20.2.3, 20.2.4, 20.2.5                 |
-| Umbrella | 21.2.0                                                         |
+| Umbrella | 21.2.0, 21.2.1                                                 |
 
 ## CI
 
 Two GitHub Actions workflows, modelled on `runityru/cephctl`:
 
 * `.github/workflows/verify.yml` — on push to `master` and on PRs. Runs
-  `hadolint`, `markdownlint`, `shellcheck` and a matrix **build** (all 15
+  `hadolint`, `markdownlint`, `shellcheck` and a matrix **build** (all 16
   versions, no push, image not run).
 * `.github/workflows/release.yml` — on tag push `v*`. Runs the same linters as
-  gates, then a matrix **build & push** of all 15 versions to
+  gates, then a matrix **build & push** of all 16 versions to
   `ghcr.io/<owner>/ceph`.
 
 Publishing tags per version:
