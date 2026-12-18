@@ -22,7 +22,7 @@ Working notes for agents contributing to this repository.
 ## Version matrix
 
 CI builds every released **Squid** (19.2.0..19.2.7), **Tentacle**
-(20.2.0..20.2.5) and **Umbrella** (21.2.0) version. **Keep `verify.yml` and
+(20.2.0..20.2.5) and **Umbrella** (21.2.0..21.2.1) version. **Keep `verify.yml` and
 `release.yml` matrices in sync** — if you add or remove a version, update both.
 
 ## Build & run (local)
