@@ -193,6 +193,14 @@ bootstrap_osd() {
   ceph "${CLI_OPTS[@]}" auth get-or-create osd."$OSD_ID" \
     mon 'allow profile osd' osd 'allow *' mgr 'allow profile osd' -o "$OSD_PATH"/keyring
   chown -R ceph:ceph "$OSD_PATH"
+  # Umbrella (21.2.x) workaround: the OSD's startup self-registration
+  # (osd crush create-or-move -> -ENOENT -> osd create -> continue) re-sends a
+  # moved-from (empty) command, so the mon answers "unparseable JSON " and the
+  # OSD aborts with "unable to update_crush_location". Pre-create the OSD in the
+  # OSDMap so that self-registration is a no-op. The OSD UUID is assigned by the
+  # monitors when the OSD boots. Harmless on Squid/Tentacle.
+  ceph "${CLI_OPTS[@]}" osd create >/dev/null
+  chown -R ceph:ceph "$OSD_PATH"
   ceph-osd --cluster "$CLUSTER" --setuser ceph --setgroup ceph --osd-data "$OSD_PATH" --mkfs -i "$OSD_ID"
   chown -R ceph:ceph "$OSD_PATH"
 }
